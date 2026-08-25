@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Customer Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/>
+</head>
+<body>
+<div class="shell">
+    <div class="topbar">
+        <div class="brand">Payment Gateway · Customer</div>
+        <div class="nav">
+            <a th:href="@{/customer/dashboard}">Dashboard</a>
+            <a th:href="@{/customer/pay}">Make payment</a>
+            <a th:href="@{/customer/transactions}">Transactions</a>
+            <a th:href="@{/customer/refund}">Refund</a>
+            <form th:action="@{/logout}" method="post" style="display:inline;">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button class="btn-ghost" type="submit">Logout</button>
+            </form>
+        </div>
+    </div>
+
+    <div th:if="${message}" class="alert alert-ok" th:text="${message}"></div>
+    <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+    <div class="card">
+        <h1 th:text="${profile.name}">Customer</h1>
+        <p th:text="${profile.email}">email</p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h2>Account balance</h2>
+            <div class="balance" th:text="'₹' + ${account.balance}">₹0</div>
+            <p class="muted" th:text="'Account ' + ${account.accountNumber} + ' · ' + ${account.currency} + ' · ' + ${account.status}"></p>
+        </div>
+        <div class="card">
+            <h2>Quick actions</h2>
+            <p><a class="btn" th:href="@{/customer/pay}">Pay a merchant</a></p>
+            <p><a class="btn btn-secondary" th:href="@{/customer/refund}">Request refund</a></p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Recent transactions</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Reference</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Created</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(transactions)}">
+                <td colspan="5" class="muted">No transactions yet.</td>
+            </tr>
+            <tr th:each="txn, stat : ${transactions}" th:if="${stat.index < 8}">
+                <td th:text="${txn.transactionReference}"></td>
+                <td><span class="badge" th:text="${txn.transactionType}"></span></td>
+                <td th:text="'₹' + ${txn.amount}"></td>
+                <td th:text="${txn.status}"></td>
+                <td th:text="${txn.createdAt}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

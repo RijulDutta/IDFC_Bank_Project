@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Make Payment</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/>
+</head>
+<body>
+<div class="shell">
+    <div class="topbar">
+        <div class="brand">Make a payment</div>
+        <div class="nav">
+            <a th:href="@{/customer/dashboard}">Back to dashboard</a>
+        </div>
+    </div>
+
+    <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+    <div class="card">
+        <p>Available balance: <strong th:text="'₹' + ${account.balance}">₹0</strong></p>
+        <form th:action="@{/customer/pay}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+            <label for="merchantId">Merchant</label>
+            <select id="merchantId" name="merchantId" required>
+                <option value="">Select merchant</option>
+                <option th:each="m : ${merchants}"
+                        th:value="${m.id}"
+                        th:text="${m.name + ' (#' + m.id + ')'}"></option>
+            </select>
+
+            <label for="amount">Amount (INR)</label>
+            <input id="amount" type="number" name="amount" step="0.01" min="0.01" required/>
+
+            <label for="idempotencyKey">Idempotency key</label>
+            <input id="idempotencyKey" type="text" name="idempotencyKey" required
+                   th:value="${suggestedKey}" minlength="8" maxlength="100"/>
+            <p class="muted">Reuse the same key to safely retry without double-charging.</p>
+
+            <button type="submit">Pay now</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Admin Transactions</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/>
+</head>
+<body>
+<div class="shell">
+    <div class="topbar">
+        <div class="brand">All transactions</div>
+        <div class="nav">
+            <a th:href="@{/admin/dashboard}">Dashboard</a>
+            <a th:href="@{/admin/reconciliation}">Reconciliation</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+            <tr>
+                <th>Reference</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Customer acct</th>
+                <th>Merchant acct</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="txn : ${transactions}">
+                <td th:text="${txn.transactionReference}"></td>
+                <td th:text="${txn.transactionType}"></td>
+                <td th:text="'₹' + ${txn.amount}"></td>
+                <td th:text="${txn.status}"></td>
+                <td th:text="${txn.customerAccountId}"></td>
+                <td th:text="${txn.merchantAccountId}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

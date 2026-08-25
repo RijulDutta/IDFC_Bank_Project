@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Merchant Transactions</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/>
+</head>
+<body>
+<div class="shell">
+    <div class="topbar">
+        <div class="brand">Merchant transactions</div>
+        <div class="nav">
+            <a th:href="@{/merchant/dashboard}">Dashboard</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+            <tr>
+                <th>Reference</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Ledger</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(transactions)}">
+                <td colspan="5" class="muted">No transactions yet.</td>
+            </tr>
+            <tr th:each="txn : ${transactions}">
+                <td th:text="${txn.transactionReference}"></td>
+                <td th:text="${txn.transactionType}"></td>
+                <td th:text="'₹' + ${txn.amount}"></td>
+                <td th:text="${txn.status}"></td>
+                <td>
+                    <div th:each="entry : ${txn.ledgerEntries}">
+                        <span th:text="${entry.entryType + ' ₹' + entry.amount}"></span>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

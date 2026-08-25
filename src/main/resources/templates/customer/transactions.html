@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Customer Transactions</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/>
+</head>
+<body>
+<div class="shell">
+    <div class="topbar">
+        <div class="brand">Your transactions</div>
+        <div class="nav">
+            <a th:href="@{/customer/dashboard}">Dashboard</a>
+            <a th:href="@{/customer/pay}">Pay</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+            <tr>
+                <th>Reference</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Idempotency key</th>
+                <th>Ledger</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(transactions)}">
+                <td colspan="6" class="muted">No transactions yet.</td>
+            </tr>
+            <tr th:each="txn : ${transactions}">
+                <td th:text="${txn.transactionReference}"></td>
+                <td th:text="${txn.transactionType}"></td>
+                <td th:text="'₹' + ${txn.amount}"></td>
+                <td th:text="${txn.status}"></td>
+                <td th:text="${txn.idempotencyKey}"></td>
+                <td>
+                    <div th:each="entry : ${txn.ledgerEntries}">
+                        <span th:text="${entry.entryType + ' ₹' + entry.amount + ' · ' + entry.accountNumber}"></span>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

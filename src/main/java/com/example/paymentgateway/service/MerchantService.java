@@ -3,6 +3,7 @@ package com.example.paymentgateway.service;
 import com.example.paymentgateway.dto.MerchantProfileResponse;
 import com.example.paymentgateway.dto.MerchantSummaryResponse;
 import com.example.paymentgateway.entity.Merchant;
+import com.example.paymentgateway.entity.MerchantStatus;
 import com.example.paymentgateway.entity.PaymentTransaction;
 import com.example.paymentgateway.entity.TransactionStatus;
 import com.example.paymentgateway.entity.TransactionType;
@@ -27,6 +28,14 @@ public class MerchantService {
                            PaymentTransactionRepository transactionRepository) {
         this.merchantRepository = merchantRepository;
         this.transactionRepository = transactionRepository;
+    }
+
+    @Transactional(readOnly = true)
+    public List<MerchantProfileResponse> listActiveMerchants() {
+        return merchantRepository.findAll().stream()
+                .filter(m -> m.getStatus() == MerchantStatus.ACTIVE)
+                .map(Mapper::toMerchantProfile)
+                .toList();
     }
 
     @Transactional(readOnly = true)

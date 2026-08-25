@@ -46,12 +46,6 @@ public class PaymentService {
     private final LedgerService ledgerService;
     private final PaymentFailureRecorder paymentFailureRecorder;
 
-    /**
-     * Optional hook used only by tests to force a failure after balances move,
-     * verifying @Transactional rollback.
-     */
-    private Runnable failureInjector;
-
     public PaymentService(UserRepository userRepository,
                           AccountRepository accountRepository,
                           MerchantRepository merchantRepository,
@@ -66,10 +60,6 @@ public class PaymentService {
         this.ledgerEntryRepository = ledgerEntryRepository;
         this.ledgerService = ledgerService;
         this.paymentFailureRecorder = paymentFailureRecorder;
-    }
-
-    public void setFailureInjector(Runnable failureInjector) {
-        this.failureInjector = failureInjector;
     }
 
     @Transactional
@@ -163,10 +153,6 @@ public class PaymentService {
         accountRepository.save(lockedMerchant);
 
         ledgerService.createDoubleEntry(transaction, lockedCustomer, lockedMerchant, request.getAmount());
-
-        if (failureInjector != null) {
-            failureInjector.run();
-        }
 
         transaction.setStatus(TransactionStatus.SUCCESS);
         transaction = transactionRepository.save(transaction);

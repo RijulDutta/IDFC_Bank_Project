@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Reconciliation</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/>
+</head>
+<body>
+<div class="shell">
+    <div class="topbar">
+        <div class="brand">Reconciliation</div>
+        <div class="nav">
+            <a th:href="@{/admin/dashboard}">Dashboard</a>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="card"><h2>Matched</h2><div class="balance" th:text="${result.matched}">0</div></div>
+        <div class="card"><h2>Amount mismatches</h2><div class="balance" th:text="${result.amountMismatches}">0</div></div>
+        <div class="card"><h2>Missing internal</h2><div class="balance" th:text="${result.missingInternal}">0</div></div>
+        <div class="card"><h2>Missing external</h2><div class="balance" th:text="${result.missingExternal}">0</div></div>
+    </div>
+
+    <div class="card">
+        <h2>Details</h2>
+        <p class="muted">Compared against a simulated external settlement feed (not a real bank).</p>
+        <table>
+            <thead>
+            <tr>
+                <th>Reference</th>
+                <th>Result</th>
+                <th>Internal</th>
+                <th>External</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="d : ${result.details}">
+                <td th:text="${d.transactionReference}"></td>
+                <td><span class="badge" th:text="${d.result}"></span></td>
+                <td th:text="${d.internalAmount}"></td>
+                <td th:text="${d.externalAmount}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

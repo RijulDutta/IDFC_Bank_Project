@@ -30,7 +30,7 @@ Customers hold INR accounts, pay merchants through an idempotent payment API, an
 - Double-entry ledger (auditable history)
 - Full / partial refunds with reversing ledger entries
 - Simulated reconciliation (matched / mismatch / missing)
-- Spring Boot integration tests for core business scenarios
+- Simple Thymeleaf web UI (login, dashboards, payments, refunds)
 - Swagger / OpenAPI UI for live API demos
 
 ---
@@ -38,11 +38,12 @@ Customers hold INR accounts, pay merchants through an idempotent payment API, an
 ## Architecture
 
 ```
-Client (Swagger / curl)
+Browser (Thymeleaf)  /  Client (Swagger / curl)
         │
         ▼
 ┌───────────────────┐
-│   Controllers     │  thin REST layer + validation
+│ Web Controllers   │  Thymeleaf pages
+│ REST Controllers  │  JSON API
 └─────────┬─────────┘
           ▼
 ┌───────────────────┐
@@ -50,12 +51,7 @@ Client (Swagger / curl)
 └─────────┬─────────┘
           ▼
 ┌───────────────────┐
-│   Repositories    │  Spring Data JPA
-└─────────┬─────────┘
-          ▼
-┌───────────────────┐
-│      MySQL        │  users, accounts, merchants, transactions,
-│                   │  ledger_entries, refunds
+│      MySQL        │
 └───────────────────┘
 ```
 
@@ -75,6 +71,27 @@ refunds 1──1 transactions    (refund movement row)
 ```
 
 Money columns use `DECIMAL(19,2)` / Java `BigDecimal` — never `float`/`double`.
+
+---
+
+## Web UI (Thymeleaf)
+
+After starting the app, open:
+
+- [http://localhost:38451/login](http://localhost:38451/login)
+
+Pages:
+
+| Path | Role |
+|------|------|
+| `/login`, `/register` | Public |
+| `/customer/dashboard`, `/customer/pay`, `/customer/transactions`, `/customer/refund` | CUSTOMER |
+| `/merchant/dashboard`, `/merchant/transactions` | MERCHANT |
+| `/admin/dashboard`, `/admin/transactions`, `/admin/reconciliation` | ADMIN |
+
+Suggested demo: register a customer + merchant → login as customer → pay → check balances → partial refund → login as admin → reconciliation.
+
+API docs remain at [Swagger UI](http://localhost:38451/swagger-ui.html).
 
 ---
 
@@ -211,20 +228,7 @@ Important security rule: customer data is always scoped from the JWT — changin
 
 ## Testing
 
-```bash
-mvn test
-```
-
-Covered scenarios (Spring Boot Test + MockMvc + H2):
-
-1. Successful payment + ledger balance
-2. Insufficient balance (FAILED, no money movement)
-3. Idempotent replay
-4. Idempotency key conflict (different amount)
-5. Mid-flight failure → full rollback
-6. Refund + audit trail retained
-7. Invalid / oversize partial refund
-8. Cross-customer authorization isolation
+Automated Spring Boot tests are deferred for now. Use the Thymeleaf UI or Swagger to exercise the demo payment flow.
 
 ---
 
@@ -257,4 +261,4 @@ Never commit real passwords or JWT secrets.
 
 ## Tech Stack
 
-Java 21 · Spring Boot 3 · Spring Web · Spring Data JPA / Hibernate · MySQL · Spring Security · JWT · BCrypt · REST/JSON · Spring Boot Test · springdoc OpenAPI · Maven
+Java 21 · Spring Boot 3 · Spring Web · Thymeleaf · Spring Data JPA / Hibernate · MySQL · Spring Security · JWT · BCrypt · REST/JSON · springdoc OpenAPI · Maven

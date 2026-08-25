@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Register — Mini Payment Gateway</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/>
+</head>
+<body>
+<div class="auth-wrap">
+    <div class="card auth-card">
+        <h1>Create account</h1>
+        <p>Customers start with ₹25,000. Merchants start with ₹10,000.</p>
+
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <form th:action="@{/register}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+            <label for="name">Full name</label>
+            <input id="name" type="text" name="name" required maxlength="120"/>
+
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" required maxlength="180"/>
+
+            <label for="password">Password (min 8 chars)</label>
+            <input id="password" type="password" name="password" required minlength="8"/>
+
+            <label for="role">Role</label>
+            <select id="role" name="role" required onchange="toggleCategory()">
+                <option value="CUSTOMER">CUSTOMER</option>
+                <option value="MERCHANT">MERCHANT</option>
+                <option value="ADMIN">ADMIN</option>
+            </select>
+
+            <div id="categoryBlock" style="display:none;">
+                <label for="merchantCategory">Merchant category</label>
+                <input id="merchantCategory" type="text" name="merchantCategory" maxlength="80"
+                       placeholder="e.g. Electronics"/>
+            </div>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p class="footer-note">Already registered? <a th:href="@{/login}">Login</a></p>
+    </div>
+</div>
+<script>
+    function toggleCategory() {
+        const role = document.getElementById('role').value;
+        document.getElementById('categoryBlock').style.display = role === 'MERCHANT' ? 'block' : 'none';
+    }
+    toggleCategory();
+</script>
+</body>
+</html>
