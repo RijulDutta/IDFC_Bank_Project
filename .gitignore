@@ -1,0 +1,42 @@
+# Build
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*.swo
+.project
+.classpath
+.settings/
+.factorypath
+bin/
+out/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets & local config
+application-local.properties
+application-local.yml
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Test / temp
+*.tmp
+*.bak
+hs_err_pid*
