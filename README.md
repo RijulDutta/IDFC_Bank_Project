@@ -3,8 +3,8 @@
 Simulated fintech payment platform built as a **modular Spring Boot monolith**.  
 There is **no real money**, **no bank/UPI integration**, and **no real payment provider** — the goal is to demonstrate solid backend and fintech engineering fundamentals.
 
-> Local Windows path: `C:\IDFC_Bank_Project`  
-> In this repository the same project lives at `IDFC_Bank_Project/`.
+> Clone or open this repository as your Windows folder `C:\IDFC_Bank_Project`.  
+> The project files (`pom.xml`, `src/`, …) are at the **repository root**.
 
 ---
 
